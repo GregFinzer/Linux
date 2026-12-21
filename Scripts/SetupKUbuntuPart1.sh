@@ -49,8 +49,6 @@ sudo apt install plasma-discover-backend-flatpak -y
 # Flatseal (allows you to change Flatpak permissions)
 sudo flatpak install flathub com.github.tchx84.Flatseal -y
 
-# Reboot here
-
 
 # 🎬 ******************* Media 
 # GIMP (like Photoshop)
@@ -107,10 +105,7 @@ sudo flatpak install flathub us.zoom.Zoom -y
 # 🌐 ******************* Web 
 
 # Brave
-sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
-sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
-sudo apt update
-sudo apt install brave-browser -y
+#curl -fsS https://dl.brave.com/install.sh | sh
 
 # Uninstall Firefox as a Snap
 sudo snap remove firefox
@@ -142,13 +137,22 @@ sudo flatpak install flathub com.collaboraoffice.Office -y
 sudo apt install qdirstat -y
 
 # Plugins for dolphin
-# sudo apt install dolphin-plugins kio-extras ark kfind -y
+sudo apt install dolphin-plugins kio-extras ark kfind -y
+
+# Set KFind to open with Meta+F (like Windows Search)
+# You have to log out and log back in for this to take effect
+kwriteconfig6 --file kglobalshortcutsrc \
+    --group services \
+    --group org.kde.kfind.desktop \
+    --key _launch "Meta+F"
+
+systemctl --user restart plasma-kglobalaccel.service
 
 # LocalSend (like airdrop, snapdrop or filedrop)
 sudo flatpak install flathub org.localsend.localsend_app -y
 
 # Timeshift (like system restore) (Linux mint already has this installed by default)
-sudo apt install timeshift -y
+# sudo apt install timeshift -y
 
 # Like SysMain (SuperFetch)
 # This does not make a noticible impact unless you have a physical hard drive 
@@ -223,6 +227,9 @@ sudo apt install searchmonkey -y
 # "$SCRIPT_DIR/flatpak-full-permissions.sh" com.usebottles.bottles
 
 # 👨‍💻 ******************* Install Developer Tools 
+# ChatGPT Desktop App
+"$SCRIPT_DIR/InstallFromRemote.sh" https://learn.chatgpt.com/docs/linux/linux-app .deb
+
 # This is a snippet manager
 sudo flatpak install com.brainscanmedia.SafeScript -y
 
@@ -239,7 +246,7 @@ sudo flatpak install flathub me.iepure.devtoolbox -y
 sudo apt install git -y 
 
 # GitHub Desktop
-sudo flatpak install flathub io.github.shiftey.Desktop -y
+sudo flatpak install flathub org.desktop_plus.desktop-plus -y
 
 # API Testing
 sudo flatpak install flathub postman -y
@@ -309,6 +316,17 @@ wget -P ~/Downloads https://download.virtualbox.org/virtualbox/7.2.6/Oracle_Virt
 echo "📦 Installing Syncthing..."
 sudo apt install -y syncthing
 
+# Auto-start Syncthing
+systemctl --user enable syncthing
+systemctl --user start syncthing
+
+# Allow Syncthing through the firewall (if you don't do this, your logs will be full of UFW BLOCK messages)
+sudo ufw allow syncthing
+
+# Allow KDE Connect through the firewall 
+sudo ufw allow 1714:1764/tcp
+sudo ufw allow 1714:1764/udp
+
 echo "🚀 Launching Syncthing..."
 if command -v gnome-terminal >/dev/null; then
     gnome-terminal -- bash -c "syncthing; exec bash"
@@ -320,14 +338,3 @@ else
     echo "⚠️ No supported terminal found."
     syncthing &
 fi
-
-# Auto-start Syncthing
-systemctl --user enable syncthing
-systemctl --user start syncthing
-
-# Allow Syncthing through the firewall (if you don't do this, your logs will be full of UFW BLOCK messages)
-sudo ufw allow syncthing
-
-# Allow KDE Connect through the firewall 
-sudo ufw allow 1714:1764/tcp
-sudo ufw allow 1714:1764/udp

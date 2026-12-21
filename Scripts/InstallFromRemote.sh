@@ -16,6 +16,7 @@ fi
 
 PAGE_URL="$1"
 EXT="$2"
+USER_AGENT="Mozilla/5.0"
 
 DOWNLOAD_DIR="$HOME/Downloads"
 mkdir -p "$DOWNLOAD_DIR"
@@ -39,7 +40,7 @@ for c in curl grep sed awk; do
 done
 
 echo "Fetching HTML from: $PAGE_URL"
-HTML="$(curl -fsSL "$PAGE_URL")"
+HTML="$(curl -fsSL --user-agent "$USER_AGENT" "$PAGE_URL")"
 
 ALL_LINKS="$(
   printf '%s' "$HTML" \
@@ -118,7 +119,7 @@ echo "First matching file:"
 echo "  $first_url"
 
 echo "Downloading: $first_url"
-curl -fL --retry 3 --retry-delay 2 -o "$out_path" "$first_url"
+curl -fL --retry 3 --retry-delay 2 --user-agent "$USER_AGENT" -o "$out_path" "$first_url"
 
 install_file "$out_path"
 
