@@ -272,8 +272,18 @@ sudo apt update &&
 sudo apt install code # or code-insiders
 
 
-# Install Rider (the only SNAP package in this script because the Flatpak is not official)
+# Install Rider
 sudo snap install rider --classic 
+
+# Install the native linker, build tools and OpenSSL headers for Rust crates
+sudo apt install -y build-essential pkg-config libssl-dev curl
+
+# Install stable Rust, Cargo and the standard library sources for RustRover
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --component rust-src
+source "$HOME/.cargo/env"
+
+# Install RustRover
+sudo snap install rustrover --classic
 
 # Install .NET Version 10 SDK 
 wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh 
