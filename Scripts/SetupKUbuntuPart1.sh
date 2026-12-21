@@ -278,6 +278,10 @@ sudo snap install rider --classic
 # Install the native linker, build tools and OpenSSL headers for Rust crates
 sudo apt install -y build-essential pkg-config libssl-dev curl
 
+# Install Wayland Dev Tools
+sudo apt install -y build-essential pkg-config libwayland-dev \
+    libgtk-3-dev libwebkit2gtk-4.1-dev libxdo-dev
+
 # Install stable Rust, Cargo and the standard library sources for RustRover
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --component rust-src
 source "$HOME/.cargo/env"
